@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Cargando...</title>
+  <style>
+    body {
+      background-color: lightblue;
+      text-align: center;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* ===== TITULO ===== */
+    .titulo {
+      width: 100%;
+      background-color: #0b3d91;
+      color: white;
+      font-size: 28px;
+      font-weight: bold;
+      padding: 15px 0;
+      letter-spacing: 1px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    /* Contenedor centrado */
+    .contenedor {
+      margin-top: 80px;
+    }
+
+    /* Logo */
+    .logo {
+      width: 220px;
+      max-width: 90%;
+    }
+
+    /* Texto */
+    .texto {
+      font-size: 22px;
+      margin-top: 20px;
+      color: #333;
+    }
+
+    /* Spinner */
+    .lds-ring {
+      display: inline-block;
+      position: relative;
+      width: 80px;
+      height: 80px;
+      margin-top: 30px;
+    }
+
+    .lds-ring div {
+      box-sizing: border-box;
+      display: block;
+      position: absolute;
+      width: 64px;
+      height: 64px;
+      margin: 8px;
+      border: 8px solid white;
+      border-radius: 50%;
+      animation: lds-ring 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+      border-color: white transparent transparent transparent;
+    }
+
+    .lds-ring div:nth-child(1) { animation-delay: -0.45s; }
+    .lds-ring div:nth-child(2) { animation-delay: -0.3s; }
+    .lds-ring div:nth-child(3) { animation-delay: -0.15s; }
+
+    @keyframes lds-ring {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Fecha y hora */
+    #fechaHora {
+      position: fixed;
+      bottom: 10px;
+      right: 15px;
+      font-size: 14px;
+      color: #333;
+      background: rgba(255, 255, 255, 0.7);
+      padding: 6px 10px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TITULO -->
+  <div class="titulo">
+    INFORMACIÓN DEL PRODUCTO
+  </div>
+
+  <div class="contenedor">
+    <img 
+      src="https://lh3.googleusercontent.com/d/1ElAomgIbpIA38uCARp4s1ujJNDL_8gtH=s220?authuser=0" 
+      class="logo" 
+      alt="Logo"
+    >
+
+    <div class="texto">
+      Cargando información...
+    </div>
+
+    <div class="lds-ring">
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+  </div>
+
+  <!-- Fecha y hora -->
+  <div id="fechaHora"></div>
+
+  <script>
+    const AS_URL_BASE = "https://script.google.com/macros/s/AKfycby6BrCT9AUHvz38sAwR7CxHDChL_u-onphevvew88GeOzVoovbSFTaTDr9OSI_Dk1lpTw/exec";
+
+    var url = document.location.href;
+    var k = url.substr(url.lastIndexOf("k=") + 2);
+
+    if (k) {
+      fetch(AS_URL_BASE + '?k=' + k)
+        .then(r => r.text())
+        .then((r) => {
+          console.log(r);
+          if (r) {
+            document.location.replace(r);
+          }
+        })
+        .catch(err => console.log(err));
+    }
+
+    function actualizarFechaHora() {
+      const ahora = new Date();
+
+      const fecha = ahora.toLocaleDateString('es-MX', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+
+      const hora = ahora.toLocaleTimeString('es-MX', {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      });
+
+      document.getElementById("fechaHora").textContent = fecha + ", " + hora;
+    }
+
+    setInterval(actualizarFechaHora, 1000);
+    actualizarFechaHora();
+  </script>
+
+</body>
+</html>
