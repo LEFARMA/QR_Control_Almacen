@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <title>Cargando...</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
   <style>
     body {
       background-color: lightblue;
@@ -12,7 +14,6 @@
       padding: 0;
     }
 
-    /* ===== TITULO ===== */
     .titulo {
       width: 100%;
       background-color: #0b3d91;
@@ -24,25 +25,21 @@
       box-shadow: 0 2px 6px rgba(0,0,0,0.2);
     }
 
-    /* Contenedor centrado */
     .contenedor {
       margin-top: 80px;
     }
 
-    /* Logo */
     .logo {
       width: 220px;
       max-width: 90%;
     }
 
-    /* Texto */
     .texto {
       font-size: 22px;
       margin-top: 20px;
       color: #333;
     }
 
-    /* Spinner */
     .lds-ring {
       display: inline-block;
       position: relative;
@@ -73,7 +70,6 @@
       100% { transform: rotate(360deg); }
     }
 
-    /* Fecha y hora */
     #fechaHora {
       position: fixed;
       bottom: 10px;
@@ -86,18 +82,45 @@
       box-shadow: 0 2px 6px rgba(0,0,0,0.15);
     }
   </style>
+
+  <script>
+    const AS_URL_BASE = "https://script.google.com/macros/s/AKfycbxV5SCtJcwpicQkZ8uyK9ioVmkdaSB6HRr1nkmC-GYv-NwNg_jyVI3a9UKQfRr9qIKJNA/exec";
+
+    (function redirigirRapido() {
+      const params = new URLSearchParams(window.location.search);
+      const k = params.get("k");
+
+      if (!k) return;
+
+      fetch(`${AS_URL_BASE}?k=${encodeURIComponent(k)}`, {
+        method: "GET",
+        cache: "no-store"
+      })
+      .then(response => response.text())
+      .then(texto => {
+        const destino = texto.trim();
+        if (destino) {
+          window.location.replace(destino);
+        } else {
+          document.querySelector(".texto").textContent = "No se encontró información.";
+        }
+      })
+      .catch(() => {
+        document.querySelector(".texto").textContent = "Error al consultar la información.";
+      });
+    })();
+  </script>
 </head>
 <body>
 
-  <!-- TITULO -->
   <div class="titulo">
     INFORMACIÓN DEL PRODUCTO
   </div>
 
   <div class="contenedor">
-    <img 
-      src="https://lh3.googleusercontent.com/d/1ElAomgIbpIA38uCARp4s1ujJNDL_8gtH=s220?authuser=0" 
-      class="logo" 
+    <img
+      src="https://lh3.googleusercontent.com/d/1ElAomgIbpIA38uCARp4s1ujJNDL_8gtH=s220?authuser=0"
+      class="logo"
       alt="Logo"
     >
 
@@ -113,48 +136,30 @@
     </div>
   </div>
 
-  <!-- Fecha y hora -->
   <div id="fechaHora"></div>
 
   <script>
-    const AS_URL_BASE = "https://script.google.com/macros/s/AKfycbxV5SCtJcwpicQkZ8uyK9ioVmkdaSB6HRr1nkmC-GYv-NwNg_jyVI3a9UKQfRr9qIKJNA/exec";
-
-    var url = document.location.href;
-    var k = url.substr(url.lastIndexOf("k=") + 2);
-
-    if (k) {
-      fetch(AS_URL_BASE + '?k=' + k)
-        .then(r => r.text())
-        .then((r) => {
-          console.log(r);
-          if (r) {
-            document.location.replace(r);
-          }
-        })
-        .catch(err => console.log(err));
-    }
-
     function actualizarFechaHora() {
       const ahora = new Date();
 
-      const fecha = ahora.toLocaleDateString('es-MX', {
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric'
+      const fecha = ahora.toLocaleDateString("es-MX", {
+        day: "numeric",
+        month: "long",
+        year: "numeric"
       });
 
-      const hora = ahora.toLocaleTimeString('es-MX', {
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit',
+      const hora = ahora.toLocaleTimeString("es-MX", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
         hour12: false
       });
 
-      document.getElementById("fechaHora").textContent = fecha + ", " + hora;
+      document.getElementById("fechaHora").textContent = `${fecha}, ${hora}`;
     }
 
-    setInterval(actualizarFechaHora, 1000);
     actualizarFechaHora();
+    setInterval(actualizarFechaHora, 1000);
   </script>
 
 </body>
